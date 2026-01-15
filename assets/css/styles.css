@@ -1,0 +1,240 @@
+/* =========================
+   Alke Wallet - Dark Premium UI
+   Bootstrap + Custom Theme
+   ========================= */
+
+/* ---- 1) Design tokens ---- */
+:root{
+  --bg: #0b0f14;
+  --surface: #0f1620;
+  --surface-2: #111b27;
+
+  --border: rgba(255,255,255,.08);
+  --text: rgba(255,255,255,.92);
+  --muted: rgba(255,255,255,.68);
+  --subtle: rgba(255,255,255,.50);
+
+  --accent: #7c5cff;
+  --focus: rgba(124,92,255,.35);
+
+  --r-sm: 10px;
+  --r-md: 14px;
+  --shadow: 0 10px 30px rgba(0,0,0,.35);
+
+  --max: 1100px;
+  --pad: 18px;
+  --gap: 16px;
+
+  --font: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+          "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial;
+}
+
+/* ---- 2) Base reset ---- */
+*{ box-sizing: border-box; }
+html, body{ height: 100%; }
+
+body{
+  margin: 0;
+  font-family: var(--font);
+  background:
+    radial-gradient(900px 500px at 15% 0%, rgba(124,92,255,.18), transparent 55%),
+    radial-gradient(900px 500px at 80% 10%, rgba(34,197,94,.10), transparent 55%),
+    var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img{ max-width: 100%; height: auto; display: block; }
+
+a{ color: inherit; text-decoration: none; }
+a:hover{ text-decoration: underline; text-underline-offset: 3px; }
+
+p{ margin: 0 0 10px; color: var(--muted); }
+
+h1, h2, h3, .h1, .h2, .h3, .h4, .h5{
+  margin: 0 0 10px;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+/* ---- 3) General layout (non-bootstrap pages) ---- */
+header, main, footer{
+  width: 100%;
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: var(--pad);
+}
+
+/* navbar fixed-top: dejamos espacio para que no tape el contenido */
+main{
+  padding-top: 90px;
+}
+
+footer small{ color: var(--subtle); }
+
+/* ---- 4) Fallback: si aún usas <section> sin .card ---- */
+section{
+  background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow);
+  padding: 16px;
+}
+
+/* ---- 5) Bootstrap overrides (CRÍTICO) ---- */
+
+/* Navbar premium (para tu ejemplo tipo web pro) */
+.alke-navbar{
+  background: rgba(15,22,32,.82) !important;
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+.navbar .navbar-brand{ color: var(--text) !important; }
+.navbar .nav-link{ color: rgba(255,255,255,.78) !important; }
+.navbar .nav-link:hover{ color: var(--text) !important; }
+
+.navbar-toggler-icon{
+  filter: invert(1);
+  opacity: .9;
+}
+
+/* Cards */
+.card{
+  background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02)) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--r-md) !important;
+  box-shadow: var(--shadow) !important;
+  color: var(--text) !important;
+}
+.card-body{ color: var(--text) !important; }
+
+/* Buttons */
+.btn-outline-light{
+  color: var(--text) !important;
+  border-color: rgba(255,255,255,.14) !important;
+  background: rgba(255,255,255,.03) !important;
+}
+.btn-outline-light:hover{
+  background: rgba(255,255,255,.07) !important;
+  border-color: rgba(255,255,255,.20) !important;
+}
+
+.btn-primary{
+  border-color: rgba(124,92,255,.45) !important;
+  background: linear-gradient(180deg, rgba(124,92,255,.45), rgba(124,92,255,.25)) !important;
+}
+.btn-primary:hover{
+  border-color: rgba(124,92,255,.60) !important;
+  background: linear-gradient(180deg, rgba(124,92,255,.60), rgba(124,92,255,.35)) !important;
+}
+
+/* Forms */
+.form-label{ color: var(--subtle) !important; }
+
+.form-control{
+  background: rgba(255,255,255,.03) !important;
+  border: 1px solid var(--border) !important;
+  color: var(--text) !important;
+}
+.form-control::placeholder{ color: rgba(255,255,255,.35) !important; }
+.form-control:focus{
+  border-color: rgba(124,92,255,.55) !important;
+  box-shadow: 0 0 0 4px var(--focus) !important;
+}
+
+/* ---- 6) Menu page helpers (si mantienes card central) ---- */
+.menu-main{
+  min-height: calc(100vh - 160px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.menu-card{
+  width: 100%;
+  max-width: 380px;
+}
+
+/* ---- 7) Transactions styling (NO SE ELIMINA) ---- */
+.tx-item{
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,.02);
+  border-radius: 12px;
+  padding: 12px;
+}
+
+/* ---- 8) Responsive ---- */
+@media (max-width: 576px){
+  main{ padding-top: 78px; } /* navbar en mobile suele ser más bajo */
+}
+
+@media (prefers-reduced-motion: reduce){
+  *{ transition: none !important; scroll-behavior: auto !important; }
+}
+
+body.has-topnav main { padding-top: 90px; }
+
+/* ===== Home / descripción banco ===== */
+
+.menu-hero {
+  max-width: 900px;
+  margin-top: 40px;
+}
+
+.menu-hero h1 {
+  font-size: clamp(26px, 3vw, 36px);
+  letter-spacing: -0.02em;
+}
+
+.menu-hero .lead {
+  color: var(--muted);
+  font-size: 1.05rem;
+}
+
+.info-card {
+  height: 100%;
+  background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 24px;
+  text-align: left;
+}
+
+.info-card h3 {
+  margin-bottom: 10px;
+  font-size: 1.1rem;
+}
+
+.info-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+/* ===== jQuery ===== */
+.autocomplete-box{
+  position: absolute;
+  z-index: 9999;
+  width: 100%;
+  margin-top: 8px;
+  border: 1px solid var(--border);
+  background: rgba(15,22,32,.96);
+  backdrop-filter: blur(10px);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+.autocomplete-item{
+  padding: 10px 12px;
+  cursor: pointer;
+  color: var(--text);
+  border-bottom: 1px solid rgba(255,255,255,.06);
+}
+.autocomplete-item:last-child{ border-bottom: 0; }
+.autocomplete-item:hover{
+  background: rgba(255,255,255,.06);
+}

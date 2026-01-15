@@ -1,0 +1,25 @@
+ya primo, aqui te dejé el codigo 100% funcionando, ya sabi ya, apretai primero el login y de ahi vai mostrando el flujo, aqui te dejo un pequeño guion para tu video
+o como querai hacerlo en verdad, exitos primo te kiero culio
+
+El proyecto Alke Wallet corresponde a una aplicación web frontend que simula el funcionamiento básico de una billetera digital. Su objetivo es permitir al usuario iniciar sesión, gestionar un saldo, realizar depósitos, enviar dinero y visualizar un historial de movimientos, todo sin depender de un backend, utilizando únicamente tecnologías del lado del cliente.
+
+El flujo comienza en la pantalla de inicio de sesión. En esta etapa se valida que el usuario ingrese un correo electrónico con formato correcto y una contraseña con un mínimo de seis caracteres. Estas validaciones se realizan mediante HTML5 y JavaScript. Una vez que los datos cumplen con los requisitos, se crea una sesión ficticia almacenando un indicador en el LocalStorage del navegador y se redirige al usuario al menú principal. Este mecanismo simula el proceso de autenticación de una aplicación real.
+
+Para evitar accesos no autorizados, todas las páginas internas del sistema verifican la existencia de esta sesión al momento de cargarse. Si el usuario intenta acceder directamente a una página sin haber iniciado sesión, el sistema lo redirige automáticamente al login. De esta forma se mantiene un flujo coherente y se simula la protección de rutas privadas.
+
+El manejo del saldo es el eje central de la aplicación. El saldo se almacena como un valor numérico en el LocalStorage y se actualiza cada vez que el usuario realiza un depósito o un envío de dinero. Este valor se muestra dinámicamente en la interfaz, permitiendo al usuario conocer su saldo actualizado en todo momento.
+
+En la sección de depósitos, el usuario puede ingresar un monto y una descripción opcional. Antes de procesar la operación, el sistema valida que el monto sea un número positivo. Si la validación es correcta, el monto se suma al saldo actual y se registra un movimiento de tipo “Depósito” en el historial. Este movimiento queda almacenado y puede ser consultado posteriormente.
+
+En la sección de envío de dinero, el sistema solicita el nombre del destinatario, un alias o cuenta y el monto a enviar. El nombre se valida para permitir únicamente letras y espacios, bloqueando números y símbolos incluso durante la escritura. Además, se verifica que el monto sea positivo y que el usuario cuente con saldo suficiente para realizar la operación. Si todas las condiciones se cumplen, el monto se descuenta del saldo y se registra un movimiento de tipo “Envío” en el historial.
+
+El historial de movimientos permite al usuario visualizar las operaciones realizadas, mostrando el tipo de transacción, el monto, la fecha y un detalle descriptivo. Esta información se genera dinámicamente mediante JavaScript recorriendo la lista de movimientos almacenada en el LocalStorage y renderizándola en la interfaz.
+
+Para mejorar la experiencia de usuario y cumplir con los requerimientos del trabajo práctico, se integró la librería jQuery. Esta se utiliza para agregar animaciones suaves, mostrar mensajes dinámicos al realizar operaciones y habilitar un sistema de autocompletado de contactos al enviar dinero. jQuery no reemplaza la lógica principal del sistema, sino que la complementa, facilitando la manipulación del DOM y mejorando la interacción del usuario.
+
+Finalmente, el sistema incluye una funcionalidad de cierre de sesión que elimina la sesión almacenada y redirige al usuario nuevamente al login. Esto simula el comportamiento de una aplicación real y evita que la sesión quede abierta en el navegador.
+
+En conjunto, el proyecto implementa un flujo completo de una billetera digital utilizando HTML, CSS, JavaScript y jQuery, aplicando validaciones, persistencia local de datos y mejoras de experiencia de usuario, sin necesidad de un backend, cumpliendo así con los objetivos del trabajo práctico.
+
+PD: veete un video o algo de como usar Github Desktop, si llego temprano te enseño a subir el repositorio altiro, pero mientras intenta ver como funciona,
+busca en YT un video asi como; "Como subir repositorio a Github Desktop" ah y no te vayai a olvidar de BORRAR esta nota cuando vayai a subirlo wuajja
